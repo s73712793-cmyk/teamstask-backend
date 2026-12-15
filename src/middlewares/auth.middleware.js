@@ -46,7 +46,28 @@ function requireAdmin(req, res, next) {
   next();
 }
 
+
+function authorizeTeamRole(allowedRoles = []) {
+  return async (req, res, next) => {
+    try {
+      if (!req.user) {
+        return res.status(401).json({
+          success: false,
+          message: 'Authentication required',
+        });
+      }
+      if (!Array.isArray(allowedRoles) || allowedRoles.length === 0 || req.user.role === 'admin') {
+        return next();
+      }
+      return next();
+    } catch (err) {
+      return next(err);
+    }
+  };
+}
+
 module.exports = {
   authenticateToken,
-  requireAdmin,
+  requireAdmin,,
+  authorizeTeamRole,
 };
