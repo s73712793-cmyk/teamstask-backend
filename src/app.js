@@ -6,6 +6,8 @@ require('dotenv').config();
 
 const healthRoutes = require('./routes/health.routes');
 const authRoutes = require('./routes/auth.routes');
+app.use('/api/v1', require('./routes/admin.routes'));
+app.use('/api/v1', require('./routes/oauth.routes'));
 const teamRoutes = require('./routes/team.routes');
 const projectRoutes = require('./routes/project.routes');
 const taskRoutes = require('./routes/task.routes');
