@@ -15,9 +15,7 @@ const { notFoundHandler, errorHandler } = require('./middlewares/error.middlewar
 const app = express();
 
 const allowedOrigins = (process.env.CORS_ORIGIN || process.env.FRONTEND_URL || '')
-  .split(',')
   .map((s) => s.trim())
-  .filter(Boolean);
 
 const corsOptions = {
   origin(origin, callback) {
@@ -36,9 +34,6 @@ const corsOptions = {
 
 app.use(cors(corsOptions));
 
-  .split(',')
-  .map((origin) => origin.trim())
-  .filter(Boolean);
 
 function isAllowedOrigin(origin) {
   if (!origin) return true;
