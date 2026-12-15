@@ -36,7 +36,6 @@ const corsOptions = {
 
 app.use(cors(corsOptions));
 
-const allowedOrigins = (process.env.CORS_ORIGIN || '')
   .split(',')
   .map((origin) => origin.trim())
   .filter(Boolean);
