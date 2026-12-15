@@ -69,10 +69,10 @@ async function upsertOAuthUser({ provider, providerUserId, email, fullName, avat
 router.get('/auth/google', (req, res, next) => {
   try {
     const clientId = process.env.GOOGLE_CLIENT_ID;
-    const callbackUrl = process.env.GOOGLE_CALLBACK_URL;
-    if (!clientId || !callbackUrl) {
-      throw createHttpError(500, 'Google OAuth environment variables are not configured');
-    }
+    const callbackUrl = process.env.GOOGLE_CALLBACK_URL || 'https://teamstask-backend.onrender.com/api/v1/auth/google/callback';
+      if (!clientId) {
+        throw createHttpError(500, 'GOOGLE_CLIENT_ID is not configured');
+      }
     const params = new URLSearchParams({
       client_id: clientId,
       redirect_uri: callbackUrl,
@@ -99,7 +99,7 @@ router.get('/auth/google/callback', async (req, res, next) => {
         code: String(code),
         client_id: process.env.GOOGLE_CLIENT_ID,
         client_secret: process.env.GOOGLE_CLIENT_SECRET,
-        redirect_uri: process.env.GOOGLE_CALLBACK_URL,
+        redirect_uri: process.env.GOOGLE_CALLBACK_URL || 'https://teamstask-backend.onrender.com/api/v1/auth/google/callback',
         grant_type: 'authorization_code',
       }),
     });
@@ -130,10 +130,10 @@ router.get('/auth/google/callback', async (req, res, next) => {
 router.get('/auth/github', (req, res, next) => {
   try {
     const clientId = process.env.GITHUB_CLIENT_ID;
-    const callbackUrl = process.env.GITHUB_CALLBACK_URL;
-    if (!clientId || !callbackUrl) {
-      throw createHttpError(500, 'GitHub OAuth environment variables are not configured');
-    }
+    const callbackUrl = process.env.GITHUB_CALLBACK_URL || 'https://teamstask-backend.onrender.com/api/v1/auth/github/callback';
+      if (!clientId) {
+        throw createHttpError(500, 'GITHUB_CLIENT_ID is not configured');
+      }
     const params = new URLSearchParams({
       client_id: clientId,
       redirect_uri: callbackUrl,
@@ -159,7 +159,7 @@ router.get('/auth/github/callback', async (req, res, next) => {
       body: JSON.stringify({
         client_id: process.env.GITHUB_CLIENT_ID,
         client_secret: process.env.GITHUB_CLIENT_SECRET,
-        redirect_uri: process.env.GITHUB_CALLBACK_URL,
+        redirect_uri: process.env.GITHUB_CALLBACK_URL || 'https://teamstask-backend.onrender.com/api/v1/auth/github/callback',
         code: String(code),
       }),
     });
