@@ -63,12 +63,13 @@ app.use('/api', apiLimiter);
 app.use('/api/v1', healthRoutes);
 app.use('/api/v1', authRoutes);
 app.use('/api/v1', oauthRoutes);
-app.use('/api/v1', adminRoutes);
 
 app.use('/api/v1', teamRoutes);
 app.use('/api/v1', projectRoutes);
 app.use('/api/v1', taskRoutes);
 app.use('/api/v1', activityRoutes);
+
+app.use('/api/v1', adminRoutes);
 
 app.use(notFoundHandler);
 app.use(errorHandler);
