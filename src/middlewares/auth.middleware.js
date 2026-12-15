@@ -68,6 +68,6 @@ function authorizeTeamRole(allowedRoles = []) {
 
 module.exports = {
   authenticateToken,
-  requireAdmin,,
+  requireAdmin,
   authorizeTeamRole,
 };
